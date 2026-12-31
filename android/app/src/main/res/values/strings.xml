@@ -1,0 +1,8 @@
+<resources>
+    <string name="app_name">Interloc ScamShield</string>
+    <string name="scan_received_text">Scanning shared message…</string>
+    <string name="evaluating_payment">Verifying recipient VPA safety…</string>
+    <string name="dangerous_alert_title">Security Warning: Suspected Scam</string>
+    <string name="proceed_anyway">Proceed to Payment App</string>
+    <string name="abort_transaction">Abort and Cancel</string>
+</resources>

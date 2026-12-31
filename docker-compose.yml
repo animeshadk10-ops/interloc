@@ -1,0 +1,23 @@
+services:
+  backend:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: interloc-backend
+    restart: unless-stopped
+    ports:
+      - "8000:8000"
+    environment:
+      - ENV=production
+      - PORT=8000
+      - LOG_LEVEL=info
+      - DATABASE_URL=${DATABASE_URL:-postgresql://interloc_owner:npg_vULD5FBJO4fw@ep-noisy-heart-azfxxuaz-pooler.c-3.ap-southeast-1.aws.neon.tech/interloc?sslmode=require}
+      - JWT_SECRET=${JWT_SECRET:-e7b415a782f93d18e24c5bb20d6c95a28938927163f8510ad6e58933b91a27e4}
+      - SWITCH_SLA_MAX_LATENCY_MS=45
+      - DPDP_SALT_SECRET_KEY=${DPDP_SALT_SECRET_KEY:-9a15b3c7d8e2f14068593a2b1c4e7f80}
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:8000/healthz"]
+      interval: 15s
+      timeout: 5s
+      retries: 3
+      start_period: 10s
